@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduCore — Student Management System</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M16 7L5 12.5L16 18L27 12.5L16 7Z' fill='white'/%3E%3Cpath d='M9 15.2V21C9 22.8 12.1 24.5 16 24.5C19.9 24.5 23 22.8 23 21V15.2L16 18.8L9 15.2Z' fill='white' opacity='0.88'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <!-- Mobile Backdrop -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="sidebar-brand">
+        <a href="#dashboard" class="brand-link" data-nav="dashboard">
+          <span class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong id="brand-name">EduCore</strong>
+            <small id="brand-tagline">Student Management</small>
+          </span>
+        </a>
+        <button class="icon-btn sidebar-collapse-btn" id="sidebar-collapse-btn" type="button" title="Toggle sidebar" aria-label="Toggle sidebar">
+          <span data-icon="chevron-left"></span>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <div class="nav-group">
+          <div class="nav-group-label">Overview</div>
+          <a href="#dashboard" class="nav-item active" data-nav="dashboard">
+            <span class="nav-icon" data-icon="layout-dashboard"></span>
+            <span class="nav-label">Dashboard</span>
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Academics</div>
+          <a href="#students" class="nav-item" data-nav="students">
+            <span class="nav-icon" data-icon="users"></span>
+            <span class="nav-label">Students</span>
+            <span class="nav-badge" id="badge-students">0</span>
+          </a>
+          <a href="#teachers" class="nav-item" data-nav="teachers">
+            <span class="nav-icon" data-icon="user-check"></span>
+            <span class="nav-label">Teachers</span>
+          </a>
+          <a href="#courses" class="nav-item" data-nav="courses">
+            <span class="nav-icon" data-icon="book-open"></span>
+            <span class="nav-label">Courses</span>
+          </a>
+          <a href="#classes" class="nav-item" data-nav="classes">
+            <span class="nav-icon" data-icon="layers"></span>
+            <span class="nav-label">Classes</span>
+          </a>
+          <a href="#attendance" class="nav-item" data-nav="attendance">
+            <span class="nav-icon" data-icon="calendar-check"></span>
+            <span class="nav-label">Attendance</span>
+          </a>
+          <a href="#grades" class="nav-item" data-nav="grades">
+            <span class="nav-icon" data-icon="award"></span>
+            <span class="nav-label">Grades &amp; Results</span>
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Finance &amp; Admin</div>
+          <a href="#payments" class="nav-item" data-nav="payments">
+            <span class="nav-icon" data-icon="credit-card"></span>
+            <span class="nav-label">Payments &amp; Fees</span>
+          </a>
+          <a href="#reports" class="nav-item" data-nav="reports">
+            <span class="nav-icon" data-icon="bar-chart-3"></span>
+            <span class="nav-label">Reports</span>
+          </a>
+          <a href="#settings" class="nav-item" data-nav="settings">
+            <span class="nav-icon" data-icon="settings"></span>
+            <span class="nav-label">Settings</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-year-pill" id="sidebar-year-pill">
+          <span data-icon="calendar"></span>
+          <span id="academic-year-label">2026–2027</span>
+        </div>
+        <div class="sidebar-user">
+          <div class="avatar avatar-sm avatar-primary" id="admin-avatar">AD</div>
+          <div class="sidebar-user-info">
+            <strong id="admin-name">Administrator</strong>
+            <small id="admin-email">admin@educore.edu</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-area">
+      <!-- Top Header Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Open menu">
+            <span data-icon="menu"></span>
+          </button>
+          <div class="page-heading-wrap">
+            <h1 class="topbar-title" id="topbar-title">Dashboard</h1>
+            <p class="topbar-subtitle" id="topbar-subtitle">Welcome back — here is what's happening across your campus.</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="global-search-wrap" id="global-search-wrap">
+            <span class="search-icon" data-icon="search"></span>
+            <input type="text" id="global-search-input" placeholder="Search students, teachers, courses..." autocomplete="off" aria-label="Global search" />
+            <kbd class="search-kbd">/</kbd>
+            <div class="global-search-results" id="global-search-results" hidden></div>
+          </div>
+
+          <div class="dropdown-wrap">
+            <button class="btn btn-primary btn-sm" id="quick-add-btn" type="button" aria-haspopup="true" aria-expanded="false">
+              <span data-icon="plus"></span>
+              <span class="btn-label-hide-sm">Quick Add</span>
+            </button>
+            <div class="dropdown-menu" id="quick-add-menu" hidden>
+              <button type="button" class="dropdown-item" data-quick-action="student"><span data-icon="user-plus"></span> New Student</button>
+              <button type="button" class="dropdown-item" data-quick-action="teacher"><span data-icon="user-check"></span> New Teacher</button>
+              <button type="button" class="dropdown-item" data-quick-action="course"><span data-icon="book-open"></span> New Course</button>
+              <button type="button" class="dropdown-item" data-quick-action="class"><span data-icon="layers"></span> New Class</button>
+              <div class="dropdown-divider"></div>
+              <button type="button" class="dropdown-item" data-quick-action="attendance"><span data-icon="calendar-check"></span> Take Attendance</button>
+              <button type="button" class="dropdown-item" data-quick-action="payment"><span data-icon="credit-card"></span> Record Payment</button>
+            </div>
+          </div>
+
+          <button class="icon-btn" id="theme-toggle-btn" type="button" title="Toggle light/dark theme" aria-label="Toggle theme">
+            <span data-icon="moon" id="theme-toggle-icon"></span>
+          </button>
+
+          <div class="dropdown-wrap">
+            <button class="icon-btn notification-btn" id="notifications-btn" type="button" title="Recent notifications" aria-label="Notifications">
+              <span data-icon="bell"></span>
+              <span class="notif-dot" id="notif-dot" hidden></span>
+            </button>
+            <div class="dropdown-menu dropdown-menu-lg" id="notifications-menu" hidden>
+              <div class="dropdown-header">
+                <strong>Notifications &amp; Alerts</strong>
+                <button type="button" class="link-btn" id="notif-view-all">View activity</button>
+              </div>
+              <div id="notifications-list" class="notifications-list"></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Dynamic Content -->
+      <main class="content" id="main-content" tabindex="-1">
+        <!-- Rendered by active page module -->
+      </main>
+
+      <footer class="app-footer">
+        <span id="footer-school">EduCore Student Management System</span>
+        <span>All changes are saved automatically in your browser (localStorage).</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Reusable Modal Root -->
+  <div id="modal-root" class="modal-root" aria-live="polite"></div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Core Scripts (ordered for zero-build file:// & http:// compatibility) -->
+  <script src="js/icons.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/charts.js"></script>
+
+  <!-- Page Modules -->
+  <script src="js/pages/dashboard.js"></script>
+  <script src="js/pages/students.js"></script>
+  <script src="js/pages/teachers.js"></script>
+  <script src="js/pages/courses.js"></script>
+  <script src="js/pages/classes.js"></script>
+  <script src="js/pages/attendance.js"></script>
+  <script src="js/pages/grades.js"></script>
+  <script src="js/pages/payments.js"></script>
+  <script src="js/pages/reports.js"></script>
+  <script src="js/pages/settings.js"></script>
+
+  <!-- App Bootstrap & Router -->
+  <script src="js/app.js"></script>
+</body>
+</html>
